@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Susanna Isabel Briones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-left: #8b5cf6;   /* purple */
+      --bg-right: #2dd4bf;  /* turquoise */
+      --card: #fffdf8;
+      --text: #222026;
+      --muted: #6e6763;
+      --border: #222026;
+      --accent: #d96b83;
+      --line: #d8cfc0;
+      --max-w: 680px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(90deg, var(--bg-left) 0%, var(--bg-right) 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: "VT323", monospace;
+      font-size: 1.25rem;
+      line-height: 1.45;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .window {
+      background: var(--card);
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0px var(--border);
+      margin-bottom: 1.75rem;
+    }
+
+    .window-bar {
+      background: var(--border);
+      color: var(--card);
+      font-family: "Silkscreen", monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+    }
+
+    .window-dots {
+      letter-spacing: 0.15em;
+    }
+
+    .window-body {
+      padding: 1.15rem 1.25rem;
+    }
+
+    h1 {
+      font-family: "Silkscreen", monospace;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+      color: var(--text);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    nav a {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+      background: #f6f1e7;
+      border: 2px solid var(--border);
+      padding: 0.3rem 0.6rem;
+      box-shadow: 2px 2px 0px var(--border);
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    nav a:hover {
+      background: var(--accent);
+      color: var(--card);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0px var(--border);
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--text);
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+    }
+
+    .track {
+      padding: 0.85rem 0;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .track:first-child {
+      padding-top: 0;
+    }
+
+    .track:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .track-title {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .track-meta {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .sc-frame {
+      width: 100%;
+      height: 120px;
+      border: 2px solid var(--border);
+      display: block;
+      background: #f6f1e7;
+    }
+
+    /* Enkel lodret liste til Instagram-embeds (ingen grid) */
+    .ig-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .ig-item {
+      width: 100%;
+      max-width: 540px;
+      padding-bottom: 1.25rem;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .ig-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .ig-note {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: #000;
+      border: 2px solid var(--border);
+      margin-bottom: 0.35rem;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    figcaption {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    .entry {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.45rem 0;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .entry:first-child {
+      padding-top: 0;
+    }
+
+    .entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .entry-year {
+      font-family: "Silkscreen", monospace;
+      font-size: 0.68rem;
+      color: var(--accent);
+      white-space: nowrap;
+      align-self: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 1.05rem;
+      color: var(--card);
+      padding-top: 0.5rem;
+      text-shadow: 1px 1px 0px var(--border);
+    }
+
+    footer a {
+      color: var(--card);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+    }
+
+    @media (max-width: 520px) {
+      .entry {
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+      .entry-year {
+        align-self: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header Window -->
+    <header class="window">
+      <div class="window-bar">
+        <span>susanna_briones.exe</span>
+        <span class="window-dots">- □ ×</span>
+      </div>
+      <div class="window-body">
+        <h1>Susanna Isabel Briones</h1>
+        <div class="subtitle">cellist / guitarist / improviser / sound researcher &mdash; cph</div>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#audio">Audio</a>
+          <a href="#selected">Shows</a>
+          <a href="#media">Media</a>
+          <a href="#video">Video</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- About Window -->
+    <section id="about" class="window">
+      <div class="window-bar">
+        <span>about.txt</span>
+        <span class="window-dots">♥</span>
+      </div>
+      <div class="window-body">
+        <p>
+          Spanish-Danish cellist, guitarist, and sound researcher working across free improvisation,
+          noise, contemporary art music, early music, and pop.
+        </p>
+        <p>
+          My work investigates how sound carries cultural, physical, and social meaning&mdash;bridging
+          acoustic string performance, extended techniques, and genre translation in solo and
+          collective settings.
+        </p>
+      </div>
+    </section>
+
+    <!-- Audio Window -->
+    <section id="audio" class="window">
+      <div class="window-bar">
+        <span>audio_player.sc</span>
+        <span class="window-dots">♪</span>
+      </div>
+      <div class="window-body">
+        <div class="track">
+          <div class="track-title">01. Dance Sketch</div>
+          <div class="track-meta">December 2026 &middot; nightcore</div>
+          <iframe
+            class="sc-frame"
+            scrolling="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/susanna-briones-kjeldsen/nightcore&color=%23d96b83&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+          </iframe>
+        </div>
+
+        <div class="track">
+          <div class="track-title">02. Fake Rock Sketch (Cue at 0:28)</div>
+          <div class="track-meta">2025 &middot; evil guitar</div>
+          <iframe
+            class="sc-frame"
+            scrolling="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/susanna-briones-kjeldsen/evil-guitar&color=%23d96b83&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+          </iframe>
+        </div>
+
+        <div class="track">
+          <div class="track-title">03. Cello and Delay Play</div>
+          <div class="track-meta">delayplay</div>
+          <iframe
+            class="sc-frame"
+            scrolling="no"
+            allow="autoplay"
+            src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/susanna-briones-kjeldsen/delayplay&color=%23d96b83&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Shows Window -->
+    <section id="selected" class="window">
+      <div class="window-bar">
+        <span>selected_shows.log</span>
+        <span class="window-dots">★</span>
+      </div>
+      <div class="window-body">
+        <div class="entry">
+          <span><strong>DUPER-NOISE w/ Killer Mantis</strong> &mdash; AMOK, Aarhus</span>
+          <span class="entry-year">SEP 2026</span>
+        </div>
+        <div class="entry">
+          <span><strong>IMPRO FESTIVAL 2026</strong> &mdash; T&oslash;jhuset, Fredericia</span>
+          <span class="entry-year">AUG 2026</span>
+        </div>
+        <div class="entry">
+          <span><strong>Solo Cello (Ottende Motiv Samling)</strong> &mdash; Mayhem, Copenhagen</span>
+          <span class="entry-year">JUL 2026</span>
+        </div>
+        <div class="entry">
+          <span><strong>Illiyeen Orchestra &ndash; Vol. 1</strong> &mdash; R&oslash;nneb&aelig;ksholm</span>
+          <span class="entry-year">2025-26</span>
+        </div>
+        <div class="entry">
+          <span><strong>Mina Okabe</strong> &mdash; Roskilde, DR Koncerthuset, Musikhuset Aarhus</span>
+          <span class="entry-year">2025</span>
+        </div>
+        <div class="entry">
+          <span><strong>DOPHA</strong> &mdash; Smukfest, Hotel Cecil</span>
+          <span class="entry-year">2024</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Media Window (Direct Instagram Embeds, vertical list) -->
+    <section id="media" class="window">
+      <div class="window-bar">
+        <span>selected_media.ig</span>
+        <span class="window-dots">◈</span>
+      </div>
+      <div class="window-body">
+        <div class="ig-list">
+
+          <div class="ig-item">
+            <div class="ig-note">→ Slide 2 (<a href="https://www.instagram.com/p/DT2nBokDBYi/?img_index=2" target="_blank" rel="noopener">åbn direkte</a>)</div>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DT2nBokDBYi/?img_index=2&utm_source=ig_embed" data-instgrm-version="14" style="width:100%; margin:0 auto;">
+              <a href="https://www.instagram.com/p/DT2nBokDBYi/?img_index=2" target="_blank" rel="noopener">View post on Instagram (slide 2)</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-item">
+            <div class="ig-note">→ Slide 6 (<a href="https://www.instagram.com/p/DaDpM3nlYRP/?img_index=6" target="_blank" rel="noopener">åbn direkte</a>)</div>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DaDpM3nlYRP/?img_index=6&utm_source=ig_embed" data-instgrm-version="14" style="width:100%; margin:0 auto;">
+              <a href="https://www.instagram.com/p/DaDpM3nlYRP/?img_index=6" target="_blank" rel="noopener">View post on Instagram (slide 6)</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-item">
+            <div class="ig-note">→ Slide 1 (<a href="https://www.instagram.com/p/DL-NkUQsxfy/?img_index=1" target="_blank" rel="noopener">åbn direkte</a>)</div>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DL-NkUQsxfy/?img_index=1&utm_source=ig_embed" data-instgrm-version="14" style="width:100%; margin:0 auto;">
+              <a href="https://www.instagram.com/p/DL-NkUQsxfy/?img_index=1" target="_blank" rel="noopener">View post on Instagram (slide 1)</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-item">
+            <div class="ig-note">→ Reel (<a href="https://www.instagram.com/reel/DfCeRoquu9V/" target="_blank" rel="noopener">åbn direkte</a>)</div>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfCeRoquu9V/?utm_source=ig_embed" data-instgrm-version="14" style="width:100%; margin:0 auto;">
+              <a href="https://www.instagram.com/reel/DfCeRoquu9V/" target="_blank" rel="noopener">View Reel on Instagram</a>
+            </blockquote>
+          </div>
+
+          <div class="ig-item">
+            <div class="ig-note">→ Reel (<a href="https://www.instagram.com/reel/DCPu-KjIqw2/" target="_blank" rel="noopener">åbn direkte</a>)</div>
+            <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DCPu-KjIqw2/?utm_source=ig_embed" data-instgrm-version="14" style="width:100%; margin:0 auto;">
+              <a href="https://www.instagram.com/reel/DCPu-KjIqw2/" target="_blank" rel="noopener">View Reel on Instagram</a>
+            </blockquote>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Window -->
+    <section id="video" class="window">
+      <div class="window-bar">
+        <span>video_clip.mp4</span>
+        <span class="window-dots">►</span>
+      </div>
+      <div class="window-body">
+        <div class="video-wrap">
+          <iframe
+            src="https://www.youtube.com/embed/fBFOiXXucxQ"
+            title="Performance clip"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
+        <figcaption>
+          <a href="https://youtu.be/fBFOiXXucxQ?si=rWgyp-UTEKeP7qAo" target="_blank" rel="noopener">Åbn video direkte på YouTube</a>
+        </figcaption>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <p>
+        <a href="mailto:susanna.briones.kjeldsen@gmail.com">susanna.briones.kjeldsen@gmail.com</a>
+        &middot; +45 50 12 34 31 &middot;
+        <a href="https://soundcloud.com/susanna-briones-kjeldsen" target="_blank" rel="noopener">SoundCloud</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script async src="https://www.instagram.com/embed.js"></script>
+</body>
+</html>
