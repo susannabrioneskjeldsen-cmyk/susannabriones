@@ -9,8 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-left: #8b5cf6;   /* purple */
-      --bg-right: #2dd4bf;  /* turquoise */
+      --bg-left: #11042e;   /* purple */
+      --bg-right: #338f64;  /* turquoise */
       --card: #fffdf8;
       --text: #222026;
       --muted: #6e6763;
@@ -31,6 +31,7 @@
     }
 
     body {
+      position: relative;
       min-height: 100vh;
       background: linear-gradient(90deg, var(--bg-left) 0%, var(--bg-right) 100%);
       background-attachment: fixed;
@@ -39,9 +40,26 @@
       font-size: 1.25rem;
       line-height: 1.45;
       padding: 2.5rem 1.25rem 4rem;
+      overflow-x: hidden;
+    }
+
+    /* Image 3: friend's poster blended into the background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(17, 4, 46, 0.72) 0%, rgba(51, 143, 100, 0.68) 100%),
+        url("assets/poster-bg.jpg") center / cover no-repeat;
+      opacity: 0.36;
+      filter: contrast(1.08) saturate(1.15);
+      pointer-events: none;
+      z-index: 0;
     }
 
     .container {
+      position: relative;
+      z-index: 1;
       max-width: var(--max-w);
       margin: 0 auto;
     }
@@ -74,18 +92,36 @@
       padding: 1.15rem 1.25rem;
     }
 
+    /* Header + Image 5 profile pic */
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .pfp {
+      width: 84px;
+      height: 84px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0px var(--border);
+      background: #17362b;
+    }
+
     h1 {
       font-family: "Silkscreen", monospace;
       font-size: 1.35rem;
       line-height: 1.3;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
       color: var(--text);
     }
 
     .subtitle {
       color: var(--muted);
       font-size: 1.15rem;
-      margin-bottom: 1rem;
+      margin-bottom: 0;
     }
 
     nav {
@@ -161,7 +197,18 @@
       background: #f6f1e7;
     }
 
-    /* Enkel lodret liste til Instagram-embeds (ingen grid) */
+    /* Image 2 snapshot */
+    .snapshot-figure {
+      margin: 0;
+    }
+
+    .snapshot-img {
+      width: 100%;
+      display: block;
+      border: 2px solid var(--border);
+      box-shadow: 3px 3px 0px var(--border);
+    }
+
     .ig-list {
       display: flex;
       flex-direction: column;
@@ -210,32 +257,7 @@
     figcaption {
       font-size: 1rem;
       color: var(--muted);
-      margin-top: 0.3rem;
-    }
-
-    .entry {
-      display: flex;
-      justify-content: space-between;
-      gap: 1rem;
-      padding: 0.45rem 0;
-      border-bottom: 2px dashed var(--line);
-    }
-
-    .entry:first-child {
-      padding-top: 0;
-    }
-
-    .entry:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .entry-year {
-      font-family: "Silkscreen", monospace;
-      font-size: 0.68rem;
-      color: var(--accent);
-      white-space: nowrap;
-      align-self: center;
+      margin-top: 0.45rem;
     }
 
     footer {
@@ -253,12 +275,12 @@
     }
 
     @media (max-width: 520px) {
-      .entry {
-        flex-direction: column;
-        gap: 0.1rem;
+      .header-top {
+        align-items: flex-start;
       }
-      .entry-year {
-        align-self: flex-start;
+      .pfp {
+        width: 68px;
+        height: 68px;
       }
     }
   </style>
@@ -269,16 +291,25 @@
     <!-- Header Window -->
     <header class="window">
       <div class="window-bar">
-        <span>susanna_briones.exe</span>
+        <span>susanna briones</span>
         <span class="window-dots">- □ ×</span>
       </div>
       <div class="window-body">
-        <h1>Susanna Isabel Briones</h1>
-        <div class="subtitle">cellist / guitarist / improviser / sound researcher &mdash; cph</div>
+        <div class="header-top">
+          <img
+            class="pfp"
+            src="assets/pfp.jpg"
+            alt="Susanna Isabel Briones profile portrait"
+          />
+          <div>
+            <h1>Susanna Isabel Briones</h1>
+            <div class="subtitle">cellist / guitarist / sound researcher &mdash; cph</div>
+          </div>
+        </div>
         <nav>
           <a href="#about">About</a>
           <a href="#audio">Audio</a>
-          <a href="#selected">Shows</a>
+          <a href="#gallery">gallery</a>
           <a href="#media">Media</a>
           <a href="#video">Video</a>
           <a href="#contact">Contact</a>
@@ -289,7 +320,7 @@
     <!-- About Window -->
     <section id="about" class="window">
       <div class="window-bar">
-        <span>about.txt</span>
+        <span>about</span>
         <span class="window-dots">♥</span>
       </div>
       <div class="window-body">
@@ -347,7 +378,25 @@
       </div>
     </section>
 
-    <!-- Selected Media Window (Direct Instagram Embeds, vertical list) -->
+    <!-- Friends Snapshot Window (Image 2) -->
+    <section id="gallery" class="window">
+      <div class="window-bar">
+        <span>killer_mantis.jpg</span>
+        <span class="window-dots">★</span>
+      </div>
+      <div class="window-body">
+        <figure class="snapshot-figure">
+          <img
+            class="snapshot-img"
+            src="assets/friends.jpg"
+            alt="My band killer mantis at DUPER-NOISE 2026 - Photo by @dibajelizarosekhalaj"
+          />
+          <figcaption>My band killer mantis at DUPER-NOISE 2026 - Photo by @dibajelizarosekhalaj.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Selected Media Window -->
     <section id="media" class="window">
       <div class="window-bar">
         <span>selected_media.ig</span>
@@ -398,7 +447,7 @@
     <!-- Video Window -->
     <section id="video" class="window">
       <div class="window-bar">
-        <span>video_clip.mp4</span>
+        <span>video_clip.yt</span>
         <span class="window-dots">►</span>
       </div>
       <div class="window-body">
